@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코스피 수급 브리핑 2026.12.17</title>
+<meta name="description" content="기관 사고 개인 팔았다 — 코스피 +2.26%">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0a0a0a;--surface:#141415;--card:rgba(255,255,255,.035);--ink:#f5f5f3;--ink2:#c9c8c2;--muted:#8a8984;
+--grid:#2a2a2a;--axis:#3a3a3a;--ring:rgba(255,255,255,.10);--red:#e5322d;--red2:#a3121a;--gold:#e9b949;--green:#5fd38a;
+--s1:#3987e5;--s2:#d95926;--s3:#199e70;--up:#ff5a52;--down:#4d9bff;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;line-height:1.6;
+background:radial-gradient(ellipse 60% 40% at 10% -5%,rgba(229,50,45,.30),transparent 70%),
+radial-gradient(ellipse 50% 35% at 100% 0,rgba(229,50,45,.18),transparent 70%),
+linear-gradient(90deg,rgba(110,0,0,.35),transparent 7%,transparent 93%,rgba(110,0,0,.35)),var(--page);background-attachment:fixed}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:center;padding:8px 0 20px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hero>div:not(.confetti){position:relative;z-index:1}
+.confetti i{position:absolute;width:10px;height:18px;border-radius:2px;opacity:.75}
+.kicker{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:13px;letter-spacing:.32em;color:var(--gold);font-weight:700}
+.kicker .ln{flex:0 0 56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kicker .ln:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.big{font-weight:900;font-size:clamp(54px,10.5vw,108px);line-height:.98;letter-spacing:-.045em;margin:14px 0 18px}
+.big span{color:var(--red)}
+h1{font-size:clamp(22px,3.4vw,32px);font-weight:900;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em}
+.lede{margin:0 0 14px;color:var(--ink2);font-size:15px}.lede b{color:var(--ink)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;background:#1d1d1f;border:1px solid var(--ring);color:var(--ink);text-decoration:none}
+.pill.red{background:var(--red2);border-color:transparent}
+/* medal */
+.medalbox{position:relative;display:flex;justify-content:center;padding-top:40px}
+.ribbon{position:absolute;top:0;width:70px;height:150px;background:linear-gradient(#7d0d12,#c4161c);z-index:0}
+.ribbon.l{transform:translateX(-38px) skewX(18deg)}.ribbon.r{transform:translateX(38px) skewX(-18deg)}
+.medal{position:relative;z-index:1;width:min(300px,72vw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:radial-gradient(circle at 35% 30%,#ffe6a3,#e9b949 45%,#b8862b 80%,#8e6420);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 10px rgba(255,255,255,.12);color:#2a1d05;text-align:center}
+.medal::before{content:"";position:absolute;inset:22px;border-radius:50%;border:2px dashed rgba(60,40,5,.45)}
+.medal .t{font-family:var(--mono);font-size:13px;letter-spacing:.3em;font-weight:700}
+.medal .v{font-size:clamp(34px,5vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:4px 0}
+.medal .c{font-size:18px;font-weight:900}
+.medal .d{font-size:12px;margin-top:4px;opacity:.8}
+/* investor cards */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.tile{border-radius:18px;padding:18px 20px;border:1px solid var(--ring);background:linear-gradient(135deg,#2a2f3a,#1b1e25);display:flex;align-items:center;gap:16px}
+.tile.buy{background:linear-gradient(135deg,#c4161c,#7d0d12);border-color:transparent}
+.tile .who{font-size:30px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tile .val{font-size:22px;font-weight:900;line-height:1.2}
+.tile .note{font-size:13px;color:rgba(255,255,255,.75)}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.up{color:var(--up)}.down{color:var(--down)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--ring);border-radius:18px;padding:20px;margin-top:16px;backdrop-filter:blur(2px)}
+.lab{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--red);font-weight:700}
+.card h2{font-size:22px;font-weight:900;margin:2px 0 12px;letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--muted);margin:-6px 0 12px}
+/* terminal */
+.term{padding:0;overflow:hidden}
+.term .bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--ring)}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#555}.term .bar i:first-child{background:var(--red)}
+.term .body{padding:16px 20px;font-size:15px}
+.term .ln{margin:6px 0;display:flex;gap:10px}.term .ln::before{content:">";color:var(--red);font-family:var(--mono);font-weight:700}
+.term .ok{color:var(--green);font-size:14px;margin-top:10px}
+.term .cur{display:inline-block;width:10px;height:18px;background:var(--red);vertical-align:-3px;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.term .cur{animation:none}}
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.inv .box{border:1px solid var(--ring);border-radius:14px;padding:14px;background:rgba(0,0,0,.25)}
+.inv .box b{display:flex;align-items:center;gap:8px;font-size:17px}
+.inv .one{font-weight:700;margin:8px 0 4px;color:var(--gold)}
+.inv .why{font-size:14px;color:var(--ink2)}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--ring);background:#1d1d1f;color:var(--ink);border-radius:999px;padding:7px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--red2);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chart{width:100%;height:360px}.chart.sm{height:220px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:700;cursor:pointer;user-select:none}
+tbody tr:hover{background:rgba(255,255,255,.04)}
+.tblwrap{overflow-x:auto}
+.stocks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stocks .s{border:1px solid var(--ring);border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.25)}
+.stocks .who{font-size:12px;color:var(--gold);font-weight:700;margin-top:2px}
+.stocks .why{font-size:14px;color:var(--ink2)}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pill.slate{background:linear-gradient(135deg,#3a4150,#262b35);border-color:transparent}
+.m{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--ring);border-radius:14px;padding:12px 14px;margin-top:10px;background:rgba(0,0,0,.25)}
+.m .rk{font-size:30px;font-weight:900;line-height:1;width:28px;flex:none;color:var(--gold)}
+.m .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.m .top b{font-size:17px}.m .pct{font-size:20px;font-weight:900;white-space:nowrap}
+.m .meta{font-size:12px;color:var(--muted);margin:2px 0 4px}.m .why{font-size:14px;color:var(--ink2)}.m .mb{flex:1;min-width:0}
+.watch{margin:0;padding:0;list-style:none}.watch li{margin:8px 0;padding-left:26px;position:relative}
+.watch li::before{content:"★";position:absolute;left:0;color:var(--gold)}
+footer{margin-top:24px;font-size:12px;color:var(--muted);border-top:1px solid var(--ring);padding-top:16px}
+footer .star{color:var(--gold);font-weight:700;font-size:13px;margin-bottom:6px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.medalbox{order:-1;padding-top:30px}.medal{width:220px}
+.tiles,.inv,.two,.stocks,.mv{grid-template-columns:1fr}.tile .who{font-size:26px}.kicker{letter-spacing:.16em;font-size:12px;gap:10px}.kicker .ln{flex-basis:28px}.chart{height:320px}}
+</style></head>
+<body><div class="wrap">
+<header class="hero">
+ <div class="confetti" aria-hidden="true" id="confetti"></div>
+ <div>
+  <div class="kicker"><span class="ln"></span>KOSPI FLOW · DAILY 07:00<span class="ln"></span></div>
+  <div class="big"><span>K</span>ospi<br><span>F</span>low<br><span>B</span>riefing</div>
+  <h1 id="headline"></h1>
+  <p class="lede">전일 코스피, <b>누가 사고 누가 팔았나.</b> 개인·외국인·기관 수급과 그 이유를 매일 아침 7시에.</p>
+  <div class="pills"><span class="pill red" id="dlabel"></span><a class="pill" href="#flow">수급 흐름</a><a class="pill" href="#movers">급등·급락</a><a class="pill" href="#top">상위 종목</a><a class="pill" href="archive.html">지난 리포트</a></div>
+ </div>
+ <div class="medalbox"><div class="ribbon l"></div><div class="ribbon r"></div><div class="medal" id="medal"></div></div>
+</header>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="card term"><div class="bar"><i></i><i></i><i></i></div><div class="body" id="summary"></div></div>
+
+<div class="card"><div class="lab">WHO</div><h2>누가 사고, 누가 팔았나</h2><div class="inv" id="inv"></div></div>
+
+<div class="card" id="flow">
+ <div class="lab">20-DAY FLOW</div><h2>최근 20거래일 수급 흐름</h2>
+ <p class="sub">위: 코스피 종가 · 아래: 투자자별 누적 순매수(억원)</p>
+ <div id="cIdx" class="chart sm"></div>
+ <div id="cCum" class="chart"></div>
+</div>
+
+<div class="card" id="top">
+ <div class="lab">TOP 10</div><h2>투자자별 순매수·순매도 상위 종목</h2>
+ <p class="sub">코스피 시가총액 상위 100종목 · 순매수 수량 × 종가로 추정한 금액(억원)</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="two"><div id="cBuy" class="chart"></div><div id="cSell" class="chart"></div></div>
+</div>
+
+<div class="card" id="movers"><div class="lab">HOT MOVERS</div><h2>주목해봐야 할 종목 · 급등·급락 TOP 5</h2>
+ <p class="sub">코스피 전체 · 일반주식 · 거래대금 30억 원 이상 · <span id="mvDate"></span></p>
+ <div class="mv"><div><span class="pill red">급등 TOP 5</span><div id="mvUp"></div></div><div><span class="pill slate">급락 TOP 5</span><div id="mvDown"></div></div></div>
+</div>
+
+<div class="card"><div class="lab">WHY</div><h2>수급 주목 종목과 이유</h2><div class="stocks" id="stocks"></div></div>
+
+<div class="card"><div class="lab">WATCH</div><h2>오늘 장 체크포인트</h2><ul class="watch" id="watch"></ul></div>
+
+<div class="card">
+ <div class="lab">TABLE</div><h2>시총 상위 100종목 수급표</h2>
+ <p class="sub">열 제목을 누르면 정렬됩니다 · 단위 억원</p>
+ <div class="tblwrap"><table id="tbl"></table></div>
+</div>
+
+<footer id="foot"></footer>
+</div>
+<script>
+const D = {"date": "20261217", "generated_at": "2026-12-18T06:58:48", "index": {"close": 5153.66, "prev": 5039.69, "pct": 2.26, "high": 5192.3, "low": 5103.24, "chart": [{"d": "20261120", "c": 4869.96}, {"d": "20261123", "c": 4708.54}, {"d": "20261124", "c": 5006.03}, {"d": "20261125", "c": 4697.51}, {"d": "20261126", "c": 4711.21}, {"d": "20261127", "c": 4915.68}, {"d": "20261130", "c": 5221.17}, {"d": "20261201", "c": 5284.58}, {"d": "20261202", "c": 5348.86}, {"d": "20261203", "c": 5518.27}, {"d": "20261204", "c": 5241.55}, {"d": "20261207", "c": 5223.94}, {"d": "20261208", "c": 5328.41}, {"d": "20261209", "c": 5260.88}, {"d": "20261210", "c": 5351.09}, {"d": "20261211", "c": 5064.32}, {"d": "20261214", "c": 5131.24}, {"d": "20261215", "c": 5010.04}, {"d": "20261216", "c": 5039.69}, {"d": "20261217", "c": 5153.66}]}, "flow_today": {"date": "20261217", "개인": -4618.0, "외국인": -4259.0, "기관": 8578.0}, "flow_hist": [{"date": "20261120", "개인": 15381.0, "외국인": -10956.0, "기관": -9330.0}, {"date": "20261123", "개인": -3532.0, "외국인": -2560.0, "기관": 1758.0}, {"date": "20261124", "개인": -21350.0, "외국인": 8130.0, "기관": 8734.0}, {"date": "20261125", "개인": 13449.0, "외국인": -18193.0, "기관": 39.0}, {"date": "20261126", "개인": -10748.0, "외국인": -880.0, "기관": 7529.0}, {"date": "20261127", "개인": -17916.0, "외국인": 11625.0, "기관": 2190.0}, {"date": "20261130", "개인": -27870.0, "외국인": 29596.0, "기관": -10237.0}, {"date": "20261201", "개인": -13921.0, "외국인": 9571.0, "기관": -4366.0}, {"date": "20261202", "개인": -9320.0, "외국인": 10197.0, "기관": -9737.0}, {"date": "20261203", "개인": -22751.0, "외국인": 6572.0, "기관": 6814.0}, {"date": "20261204", "개인": -4142.0, "외국인": -10079.0, "기관": 4706.0}, {"date": "20261207", "개인": 81.0, "외국인": -5946.0, "기관": -3034.0}, {"date": "20261208", "개인": -1523.0, "외국인": -10520.0, "기관": 2850.0}, {"date": "20261209", "개인": 3409.0, "외국인": -9306.0, "기관": -3592.0}, {"date": "20261210", "개인": -5682.0, "외국인": -5429.0, "기관": 1575.0}, {"date": "20261211", "개인": 23093.0, "외국인": -26647.0, "기관": -5203.0}, {"date": "20261214", "개인": -3869.0, "외국인": -9626.0, "기관": 4125.0}, {"date": "20261215", "개인": 16974.0, "외국인": -28033.0, "기관": 2926.0}, {"date": "20261216", "개인": -2072.0, "외국인": -9316.0, "기관": 2146.0}, {"date": "20261217", "개인": -4618.0, "외국인": -4259.0, "기관": 8578.0}], "stocks": [{"code": "005930", "name": "삼성전자", "mcap": 10570072.0, "close": 180800.0, "pct": 3.91, "개인": 612.0, "외국인": -3972.3, "기관": 3434.5, "외국인지분": "45.61%"}, {"code": "000660", "name": "SK하이닉스", "mcap": 8799649.0, "close": 1245000.0, "pct": 5.87, "개인": -2939.3, "외국인": 512.8, "기관": 2579.9, "외국인지분": "49.05%"}, {"code": "005935", "name": "삼성전자우", "mcap": 1236454.0, "close": 154100.0, "pct": 4.76, "개인": -18.0, "외국인": 322.2, "기관": -384.9, "외국인지분": "74.55%"}, {"code": "402340", "name": "SK스퀘어", "mcap": 968322.0, "close": 734000.0, "pct": 4.41, "개인": -155.2, "외국인": -181.6, "기관": 347.2, "외국인지분": "45.98%"}, {"code": "373220", "name": "LG에너지솔루션", "mcap": 842400.0, "close": 360000.0, "pct": 0.14, "개인": -59.1, "외국인": -181.4, "기관": 243.7, "외국인지분": "5.46%"}, {"code": "009150", "name": "삼성전기", "mcap": 742455.0, "close": 994000.0, "pct": 5.07, "개인": -822.1, "외국인": 475.8, "기관": 336.8, "외국인지분": "35.35%"}, {"code": "207940", "name": "삼성바이오로직스", "mcap": 681796.0, "close": 1404000.0, "pct": 0.29, "개인": 18.2, "외국인": -150.0, "기관": 131.4, "외국인지분": "12.39%"}, {"code": "005380", "name": "현대차", "mcap": 542238.0, "close": 266500.0, "pct": 0.19, "개인": 159.7, "외국인": 23.2, "기관": -180.8, "외국인지분": "23.60%"}, {"code": "032830", "name": "삼성생명", "mcap": 527000.0, "close": 263500.0, "pct": 7.33, "개인": -49.1, "외국인": -88.8, "기관": 137.3, "외국인지분": "22.26%"}, {"code": "068270", "name": "셀트리온", "mcap": 495596.0, "close": 213500.0, "pct": 0.47, "개인": -35.2, "외국인": 90.9, "기관": -55.0, "외국인지분": "26.40%"}, {"code": "105560", "name": "KB금융", "mcap": 488760.0, "close": 137800.0, "pct": 1.55, "개인": -21.2, "외국인": 123.1, "기관": -101.6, "외국인지분": "78.16%"}, {"code": "028260", "name": "삼성물산", "mcap": 478394.0, "close": 295000.0, "pct": 4.8, "개인": -39.3, "외국인": -29.6, "기관": 73.4, "외국인지분": "29.93%"}, {"code": "034730", "name": "SK", "mcap": 411815.0, "close": 568000.0, "pct": 3.46, "개인": -20.7, "외국인": -241.3, "기관": 262.9, "외국인지분": "30.66%"}, {"code": "055550", "name": "신한지주", "mcap": 380976.0, "close": 82300.0, "pct": 1.6, "개인": -28.9, "외국인": 17.5, "기관": 13.7, "외국인지분": "61.24%"}, {"code": "000270", "name": "기아", "mcap": 373235.0, "close": 95600.0, "pct": -0.52, "개인": 82.4, "외국인": 4.8, "기관": -86.9, "외국인지분": "38.53%"}, {"code": "006400", "name": "삼성SDI", "mcap": 371979.0, "close": 481500.0, "pct": -0.82, "개인": 425.3, "외국인": -120.8, "기관": -326.7, "외국인지분": "25.89%"}, {"code": "012330", "name": "현대모비스", "mcap": 352995.0, "close": 393000.0, "pct": 2.88, "개인": -158.9, "외국인": 59.8, "기관": 104.1, "외국인지분": "36.39%"}, {"code": "012450", "name": "한화에어로스페이스", "mcap": 329490.0, "close": 639000.0, "pct": -2.44, "개인": 175.0, "외국인": 26.2, "기관": -203.1, "외국인지분": "45.05%"}, {"code": "034020", "name": "두산에너빌리티", "mcap": 314195.0, "close": 49050.0, "pct": 1.55, "개인": -61.3, "외국인": -27.7, "기관": 85.3, "외국인지분": "21.79%"}, {"code": "086790", "name": "하나금융지주", "mcap": 288996.0, "close": 107400.0, "pct": 1.03, "개인": -19.4, "외국인": 3.7, "기관": 16.0, "외국인지분": "68.84%"}, {"code": "329180", "name": "HD현대중공업", "mcap": 274474.0, "close": 261500.0, "pct": -0.95, "개인": 108.5, "외국인": -81.2, "기관": -25.2, "외국인지분": "13.32%"}, {"code": "066570", "name": "LG전자", "mcap": 264036.0, "close": 162100.0, "pct": 8.21, "개인": -607.2, "외국인": 197.7, "기관": 411.8, "외국인지분": "29.33%"}, {"code": "000810", "name": "삼성화재", "mcap": 250919.0, "close": 562000.0, "pct": 8.49, "개인": -69.0, "외국인": -13.8, "기관": 83.1, "외국인지분": "57.38%"}, {"code": "035420", "name": "NAVER", "mcap": 237238.0, "close": 149500.0, "pct": 1.22, "개인": 218.2, "외국인": -49.7, "기관": -163.8, "외국인지분": "34.62%"}, {"code": "010120", "name": "LS ELECTRIC", "mcap": 229500.0, "close": 153000.0, "pct": 3.94, "개인": -61.8, "외국인": -8.6, "기관": 70.7, "외국인지분": "18.43%"}, {"code": "018260", "name": "삼성에스디에스", "mcap": 227104.0, "close": 293500.0, "pct": 7.71, "개인": -349.2, "외국인": 230.1, "기관": 94.7, "외국인지분": "18.61%"}, {"code": "011200", "name": "HMM", "mcap": 216945.0, "close": 23000.0, "pct": 1.77, "개인": -16.4, "외국인": 4.9, "기관": 9.9, "외국인지분": "10.28%"}, {"code": "005490", "name": "POSCO홀딩스", "mcap": 215537.0, "close": 272000.0, "pct": -0.37, "개인": 39.3, "외국인": -62.6, "기관": -113.0, "외국인지분": "31.04%"}, {"code": "316140", "name": "우리금융지주", "mcap": 214388.0, "close": 29100.0, "pct": 0.69, "개인": 21.1, "외국인": 34.3, "기관": -54.8, "외국인지분": "50.48%"}, {"code": "138040", "name": "메리츠금융지주", "mcap": 207845.0, "close": 124200.0, "pct": 4.28, "개인": -11.7, "외국인": -73.2, "기관": 87.7, "외국인지분": "14.62%"}, {"code": "298040", "name": "효성중공업", "mcap": 206166.0, "close": 2211000.0, "pct": 3.95, "개인": -175.4, "외국인": -32.7, "기관": 211.9, "외국인지분": "25.88%"}, {"code": "010130", "name": "고려아연", "mcap": 203511.0, "close": 975000.0, "pct": 0.93, "개인": -2.6, "외국인": -40.9, "기관": 42.7, "외국인지분": "27.23%"}, {"code": "267260", "name": "HD현대일렉트릭", "mcap": 201864.0, "close": 560000.0, "pct": 5.86, "개인": -93.4, "외국인": -116.7, "기관": 208.2, "외국인지분": "32.82%"}, {"code": "051910", "name": "LG화학", "mcap": 189187.0, "close": 268000.0, "pct": 0.19, "개인": -71.4, "외국인": -48.4, "기관": 128.1, "외국인지분": "36.00%"}, {"code": "015760", "name": "한국전력", "mcap": 176861.0, "close": 27550.0, "pct": 0.73, "개인": -50.4, "외국인": -20.7, "기관": 71.2, "외국인지분": "19.90%"}, {"code": "009540", "name": "HD한국조선해양", "mcap": 173040.0, "close": 244500.0, "pct": -1.81, "개인": 21.0, "외국인": 11.5, "기관": -34.6, "외국인지분": "32.72%"}, {"code": "042700", "name": "한미반도체", "mcap": 172039.0, "close": 180500.0, "pct": 5.37, "개인": -235.7, "외국인": 111.1, "기관": 126.3, "외국인지분": "7.73%"}, {"code": "033780", "name": "KT&G", "mcap": 167239.0, "close": 161100.0, "pct": -0.56, "개인": 2.1, "외국인": 61.1, "기관": -63.6, "외국인지분": "49.39%"}, {"code": "003670", "name": "포스코퓨처엠", "mcap": 164817.0, "close": 185300.0, "pct": -0.16, "개인": 36.0, "외국인": 61.8, "기관": -99.3, "외국인지분": "9.60%"}, {"code": "086280", "name": "현대글로비스", "mcap": 162750.0, "close": 217000.0, "pct": 1.64, "개인": -16.0, "외국인": -13.9, "기관": 28.4, "외국인지분": "47.44%"}, {"code": "042660", "name": "한화오션", "mcap": 159335.0, "close": 52000.0, "pct": 0.39, "개인": 85.0, "외국인": -82.4, "기관": -3.9, "외국인지분": "9.62%"}, {"code": "096770", "name": "SK이노베이션", "mcap": 155698.0, "close": 92100.0, "pct": 1.32, "개인": 30.8, "외국인": 3.6, "기관": -33.4, "외국인지분": "16.61%"}, {"code": "003550", "name": "LG", "mcap": 155577.0, "close": 102900.0, "pct": 3.83, "개인": -15.2, "외국인": -20.8, "기관": 36.7, "외국인지분": "36.09%"}, {"code": "017670", "name": "SK텔레콤", "mcap": 155293.0, "close": 72300.0, "pct": 0.56, "개인": -19.4, "외국인": 34.9, "기관": -24.3, "외국인지분": "34.60%"}, {"code": "024110", "name": "기업은행", "mcap": 140746.0, "close": 17650.0, "pct": 1.26, "개인": -4.2, "외국인": -15.8, "기관": 14.8, "외국인지분": "13.04%"}, {"code": "010140", "name": "삼성중공업", "mcap": 135696.0, "close": 15420.0, "pct": 1.05, "개인": -10.5, "외국인": 57.2, "기관": -48.1, "외국인지분": "28.50%"}, {"code": "006800", "name": "미래에셋증권", "mcap": 135484.0, "close": 24950.0, "pct": 7.08, "개인": -59.0, "외국인": -79.3, "기관": 140.4, "외국인지분": "10.31%"}, {"code": "028050", "name": "삼성E&A", "mcap": 135044.0, "close": 68900.0, "pct": 6.0, "개인": -291.7, "외국인": 8.3, "기관": 96.4, "외국인지분": "40.63%"}, {"code": "035720", "name": "카카오", "mcap": 128913.0, "close": 29100.0, "pct": -1.36, "개인": 186.7, "외국인": -141.5, "기관": -43.1, "외국인지분": "28.33%"}, {"code": "272210", "name": "한화시스템", "mcap": 124687.0, "close": 66000.0, "pct": -3.23, "개인": 73.0, "외국인": -10.4, "기관": -62.2, "외국인지분": "9.44%"}, {"code": "267250", "name": "HD현대", "mcap": 117068.0, "close": 148200.0, "pct": -0.8, "개인": 12.0, "외국인": 41.3, "기관": -35.6, "외국인지분": "25.49%"}, {"code": "030200", "name": "KT", "mcap": 115930.0, "close": 46000.0, "pct": -0.65, "개인": 9.2, "외국인": -1.3, "기관": -8.2, "외국인지분": "47.98%"}, {"code": "180640", "name": "한진칼", "mcap": 114297.0, "close": 171200.0, "pct": 0.29, "개인": 12.8, "외국인": -3.4, "기관": -9.5, "외국인지분": "19.64%"}, {"code": "307950", "name": "현대오토에버", "mcap": 113947.0, "close": 415500.0, "pct": 0.97, "개인": -24.3, "외국인": 42.2, "기관": -17.9, "외국인지분": "1.56%"}, {"code": "278470", "name": "에이피알", "mcap": 112127.0, "close": 299500.0, "pct": 0.84, "개인": 14.9, "외국인": 0.0, "기관": -14.9, "외국인지분": "38.10%"}, {"code": "003490", "name": "대한항공", "mcap": 109914.0, "close": 29850.0, "pct": -2.45, "개인": 77.6, "외국인": -16.5, "기관": -62.5, "외국인지분": "28.08%"}, {"code": "005830", "name": "DB손해보험", "mcap": 109189.0, "close": 166700.0, "pct": 5.84, "개인": -48.8, "외국인": -56.5, "기관": 106.2, "외국인지분": "43.84%"}, {"code": "010950", "name": "S-Oil", "mcap": 103351.0, "close": 91800.0, "pct": 1.89, "개인": -0.1, "외국인": 76.0, "기관": -77.7, "외국인지분": "80.89%"}, {"code": "323410", "name": "카카오뱅크", "mcap": 101865.0, "close": 21350.0, "pct": 0.71, "개인": 0.6, "외국인": -30.8, "기관": 30.2, "외국인지분": "17.61%"}, {"code": "064400", "name": "LG씨엔에스", "mcap": 95820.0, "close": 98900.0, "pct": 7.15, "개인": -407.7, "외국인": 227.2, "기관": 172.4, "외국인지분": "6.38%"}, {"code": "047810", "name": "한국항공우주", "mcap": 95331.0, "close": 97800.0, "pct": -0.2, "개인": 37.2, "외국인": -32.7, "기관": -4.0, "외국인지분": "23.40%"}, {"code": "443060", "name": "HD현대마린솔루션", "mcap": 91684.0, "close": 204500.0, "pct": 1.74, "개인": -1.3, "외국인": -5.7, "기관": 7.2, "외국인지분": "31.00%"}, {"code": "259960", "name": "크래프톤", "mcap": 90965.0, "close": 200000.0, "pct": -0.5, "개인": 10.9, "외국인": -32.6, "기관": -38.2, "외국인지분": "42.94%"}, {"code": "000150", "name": "두산", "mcap": 90835.0, "close": 638000.0, "pct": 9.43, "개인": -193.9, "외국인": 68.3, "기관": 122.4, "외국인지분": "19.36%"}, {"code": "003230", "name": "삼양식품", "mcap": 88588.0, "close": 1176000.0, "pct": -1.18, "개인": 165.2, "외국인": 1.0, "기관": -166.8, "외국인지분": "18.80%"}, {"code": "0126Z0", "name": "삼성에피스홀딩스", "mcap": 88459.0, "close": 355500.0, "pct": -0.97, "개인": 85.6, "외국인": -32.4, "기관": -36.8, "외국인지분": "3.85%"}, {"code": "005940", "name": "NH투자증권", "mcap": 88056.0, "close": 23850.0, "pct": 1.27, "개인": 6.2, "외국인": -19.0, "기관": 12.5, "외국인지분": "11.89%"}, {"code": "047050", "name": "포스코인터내셔널", "mcap": 87698.0, "close": 49850.0, "pct": 3.53, "개인": -57.9, "외국인": 60.5, "기관": -2.9, "외국인지분": "6.07%"}, {"code": "079550", "name": "LIG디펜스앤에어로스페이스", "mcap": 87120.0, "close": 396000.0, "pct": -1.0, "개인": -0.3, "외국인": 22.3, "기관": -22.6, "외국인지분": "28.27%"}, {"code": "000720", "name": "현대건설", "mcap": 85967.0, "close": 77200.0, "pct": 2.39, "개인": -12.4, "외국인": 11.3, "기관": 1.8, "외국인지분": "26.50%"}, {"code": "090430", "name": "아모레퍼시픽", "mcap": 81188.0, "close": 138800.0, "pct": -0.07, "개인": 9.6, "외국인": 39.9, "기관": -49.6, "외국인지분": "26.16%"}, {"code": "161390", "name": "한국타이어앤테크놀로지", "mcap": 78289.0, "close": 63200.0, "pct": -0.94, "개인": -0.0, "외국인": -24.3, "기관": 24.4, "외국인지분": "38.38%"}, {"code": "011070", "name": "LG이노텍", "mcap": 77265.0, "close": 326500.0, "pct": 3.98, "개인": -10.2, "외국인": -22.1, "기관": 33.0, "외국인지분": "26.22%"}, {"code": "071050", "name": "한국금융지주", "mcap": 77013.0, "close": 138200.0, "pct": 2.07, "개인": 25.1, "외국인": -39.8, "기관": 12.8, "외국인지분": "36.74%"}, {"code": "064350", "name": "현대로템", "mcap": 75199.0, "close": 68900.0, "pct": 1.17, "개인": 10.0, "외국인": -0.6, "기관": -9.7, "외국인지분": "38.65%"}, {"code": "352820", "name": "하이브", "mcap": 74747.0, "close": 173400.0, "pct": -2.58, "개인": 61.0, "외국인": -48.0, "기관": -13.4, "외국인지분": "17.91%"}, {"code": "000500", "name": "가온전선", "mcap": 72062.0, "close": 242000.0, "pct": 2.76, "개인": -9.2, "외국인": -14.2, "기관": 23.6, "외국인지분": "1.43%"}, {"code": "006260", "name": "LS", "mcap": 70668.0, "close": 226500.0, "pct": 2.95, "개인": -65.5, "외국인": -1.3, "기관": 67.4, "외국인지분": "16.28%"}, {"code": "016360", "name": "삼성증권", "mcap": 69297.0, "close": 77600.0, "pct": 3.47, "개인": -13.6, "외국인": -30.1, "기관": 46.0, "외국인지분": "22.95%"}, {"code": "021240", "name": "코웨이", "mcap": 68516.0, "close": 97700.0, "pct": -0.1, "개인": 3.8, "외국인": -12.3, "기관": 8.6, "외국인지분": "53.84%"}, {"code": "078930", "name": "GS", "mcap": 68185.0, "close": 73400.0, "pct": 0.27, "개인": 24.8, "외국인": 20.7, "기관": -46.9, "외국인지분": "21.28%"}, {"code": "326030", "name": "SK바이오팜", "mcap": 67349.0, "close": 86000.0, "pct": 0.7, "개인": 4.7, "외국인": -5.6, "기관": 2.9, "외국인지분": "10.14%"}, {"code": "032640", "name": "LG유플러스", "mcap": 62985.0, "close": 14840.0, "pct": 1.02, "개인": 1.4, "외국인": -7.1, "기관": 5.7, "외국인지분": "39.82%"}, {"code": "039490", "name": "키움증권", "mcap": 62161.0, "close": 237000.0, "pct": 5.8, "개인": 25.5, "외국인": -43.9, "기관": 13.6, "외국인지분": "25.41%"}, {"code": "128940", "name": "한미약품", "mcap": 58793.0, "close": 462000.0, "pct": 2.67, "개인": -31.8, "외국인": 39.5, "기관": -7.7, "외국인지분": "10.73%"}, {"code": "007660", "name": "이수페타시스", "mcap": 58214.0, "close": 79300.0, "pct": 3.52, "개인": -30.0, "외국인": 0.9, "기관": 32.9, "외국인지분": "14.31%"}, {"code": "000100", "name": "유한양행", "mcap": 55285.0, "close": 75100.0, "pct": 0.4, "개인": 16.7, "외국인": -8.4, "기관": -8.3, "외국인지분": "20.72%"}, {"code": "009830", "name": "한화솔루션", "mcap": 50713.0, "close": 22550.0, "pct": -0.44, "개인": 36.6, "외국인": -26.5, "기관": -9.9, "외국인지분": "10.82%"}, {"code": "005387", "name": "현대차2우B", "mcap": 48714.0, "close": 142200.0, "pct": -2.13, "개인": 76.1, "외국인": -20.9, "기관": -55.2, "외국인지분": "53.47%"}, {"code": "000880", "name": "한화", "mcap": 48636.0, "close": 91200.0, "pct": 1.45, "개인": -2.4, "외국인": -2.2, "기관": 4.7, "외국인지분": "19.85%"}, {"code": "029780", "name": "삼성카드", "mcap": 48081.0, "close": 41500.0, "pct": 1.34, "개인": -6.8, "외국인": -1.3, "기관": 8.0, "외국인지분": "5.03%"}, {"code": "047040", "name": "대우건설", "mcap": 46512.0, "close": 11320.0, "pct": 1.8, "개인": -22.6, "외국인": 14.4, "기관": 8.0, "외국인지분": "10.60%"}, {"code": "271560", "name": "오리온", "mcap": 46249.0, "close": 117000.0, "pct": 1.39, "개인": -3.6, "외국인": -30.9, "기관": 34.5, "외국인지분": "38.34%"}, {"code": "088980", "name": "맥쿼리인프라", "mcap": 45833.0, "close": 9570.0, "pct": 0.84, "개인": 1.1, "외국인": 2.7, "기관": -2.0, "외국인지분": "7.03%"}, {"code": "377300", "name": "카카오페이", "mcap": 45676.0, "close": 33750.0, "pct": -5.86, "개인": 116.6, "외국인": -83.7, "기관": -32.4, "외국인지분": "26.64%"}, {"code": "241560", "name": "두산밥캣", "mcap": 44909.0, "close": 46850.0, "pct": -0.74, "개인": 8.6, "외국인": -12.3, "기관": 3.9, "외국인지분": "37.85%"}, {"code": "062040", "name": "산일전기", "mcap": 43605.0, "close": 142300.0, "pct": 8.13, "개인": -122.9, "외국인": -27.5, "기관": 150.1, "외국인지분": "15.70%"}, {"code": "353200", "name": "대덕전자", "mcap": 42894.0, "close": 86800.0, "pct": 3.46, "개인": -24.4, "외국인": 35.3, "기관": -8.4, "외국인지분": "10.95%"}, {"code": "008930", "name": "한미사이언스", "mcap": 42736.0, "close": 62900.0, "pct": 8.08, "개인": -35.9, "외국인": 21.5, "기관": 14.3, "외국인지분": "2.57%"}, {"code": "175330", "name": "JB금융지주", "mcap": 42527.0, "close": 22800.0, "pct": 2.01, "개인": -2.4, "외국인": -7.2, "기관": 12.5, "외국인지분": "34.31%"}], "ranks": {"외국인": {"buy": ["000660", "009150", "005935", "018260", "064400", "066570", "105560", "042700", "068270", "010950"], "sell": ["005930", "034730", "402340", "373220", "207940", "035720", "006400", "267260", "032830", "377300"]}, "기관": {"buy": ["005930", "000660", "066570", "402340", "009150", "034730", "373220", "298040", "267260", "064400"], "sell": ["005935", "006400", "012450", "005380", "003230", "035420", "005490", "105560", "003670", "000270"]}, "개인": {"buy": ["005930", "006400", "035420", "035720", "012450", "003230", "005380", "377300", "329180", "0126Z0"], "sell": ["000660", "009150", "066570", "064400", "018260", "028050", "042700", "000150", "298040", "012330"]}}, "movers": {"up": [{"code": "033240", "name": "자화전자", "pct": 29.83, "close": 21500.0, "tv": 252, "개인": 37.3, "외국인": -42.6, "기관": 4.7}, {"code": "001450", "name": "현대해상", "pct": 15.52, "close": 44650.0, "tv": 657, "개인": -57.1, "외국인": -174.6, "기관": 235.1}, {"code": "000370", "name": "한화손해보험", "pct": 13.32, "close": 7400.0, "tv": 168, "개인": -34.3, "외국인": -0.1, "기관": 38.3}, {"code": "003780", "name": "진양산업", "pct": 12.45, "close": 9210.0, "tv": 86, "개인": -3.9, "외국인": 4.1, "기관": 0.0}, {"code": "181710", "name": "NHN", "pct": 10.84, "close": 68500.0, "tv": 146, "개인": -39.9, "외국인": -36.5, "기관": 76.6}], "down": [{"code": "079160", "name": "CJ CGV", "pct": -9.01, "close": 4850.0, "tv": 144, "개인": 68.7, "외국인": -56.6, "기관": -9.7}, {"code": "272450", "name": "진에어", "pct": -6.56, "close": 8410.0, "tv": 66, "개인": 8.9, "외국인": 2.1, "기관": -10.2}, {"code": "377300", "name": "카카오페이", "pct": -5.86, "close": 33750.0, "tv": 392, "개인": 116.6, "외국인": -83.7, "기관": -32.4}, {"code": "298690", "name": "에어부산", "pct": -5.34, "close": 2215.0, "tv": 36, "개인": 0.9, "외국인": -2.5, "기관": 1.5}, {"code": "000120", "name": "CJ대한통운", "pct": -4.78, "close": 67700.0, "tv": 52, "개인": 31.7, "외국인": -22.3, "기관": -9.9}]}, "stock_news": {"034730": ["SK하이닉스 ‘해외 후공정 벨트’ 판 키운다… 美 이어 日·말레이 거...", "라포랩스, SK스토아 인수 다시 심사받는다…내년 1월 결론", "영업이익 반 토막 나도…지주사 신용등급은 무사할까"], "005380": ["CES 활약 기대로 질주한 '로봇주'…과거 성적표 보니 [이수의 ETF줌인...", "산은이 물꼬 튼 GPU 파이낸싱…국내서도 본격화 조짐", "EU·인도 車 관세 장벽 허문다…현대차·기아, 득일까 실일까"], "018260": ["현대차그룹 기술·품질 인재 중용… AI 전환·보안 삼성SDS 출신 영입", "“공격자 대비할 시간 빠르게 줄어… 한국서 AI 보안 인재 1천명 양성...", "“면접만 보고 가도 50만원 드립니다” 기업 ‘고객사 파견 AI 개발자..."], "000120": ["CJ, AI 전환·인수합병 확대… 이재현 “글로벌 라이프스타일 리더 될...", "드라마 PD·화장품 MD 등 실무진, CJ그룹 회장 앞에서 미래 전략 발표", "'짓기보다 빌린다'…KT클라우드의 AI 데이터센터 자금 방정식"], "066570": ["CES 활약 기대로 질주한 '로봇주'…과거 성적표 보니 [이수의 ETF줌인...", "스스로 판단해 연속 작업…달아오르는 로봇 경쟁", "성장률 높고 노동력 풍부…제조업체 인도행 줄이어"], "373220": ["고금리에 14조원까지 큰 PRS 시장… 금감원 ‘대출’ 분류에 증권사 비...", "머니투데이 오프라인 헤드라인-18일", "LG엔솔, 배터리 수주 분석 '14일 → 1시간'"], "064400": ["CES 활약 기대로 질주한 '로봇주'…과거 성적표 보니 [이수의 ETF줌인...", "폴란드 에너지 기업 해킹…현장 결제·거래 시스템 타격", "[단독]LG 계열사 4곳서 임직원 포털 아이디 유출"], "000370": ["\"이게 밸류업인가\"…보험사 배당 확대에 채권시장도 긴장", "\"배당 못한 53조 풀린다\"…현대해상 15% 뛰자 개미 '방긋' [종목+]", "[단독] 현대해상·한화손보 '배당 족쇄' 풀린다"], "000660": ["AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]", "美 상무, 의회 청문회 출석...엔비디아는 12% 급등-[굿모닝 글로벌 이...", "젠슨황 감싼 러트닉…되살아난 AI 투심, 시총 하루 만에 3000억달러 '쑥..."], "402340": ["영업이익 반 토막 나도…지주사 신용등급은 무사할까", "[미리보는 이데일리 신문]신약개발 ‘AI 혁명’…바이오 지각변동", "35조원 흑자가 적자로…SK스퀘어·LG·GS 영업이익 93% 증발"], "012450": ["한화, 자체 개발중인 발사체 HLV-1 2031년까지 29기 쏘나", "애널리스트 세대교체 ‘빅웨이브’…30대 돌풍", "한화에어로, 공정거래 자율준수 우수 'AA등급' 연속 획득"], "003230": ["불닭 대신 '우지', 신라면만 3종…라면 3사의 엇갈린 안방 전략", "‘불닭’ 열풍 타고 12억9000만弗… 삼양식품, 수출탑 4년 연속 대상", "\"달리는 말에 올라타면 다친다\"…증시 고수들이 찍은 종목"], "003780": ["[서울데이터랩]코스피, 개장 초 1.84% 상승한 5132.43…반도체 강세에...", "[서울데이터랩]코스피, 장 초반 5054.51로 급등…외국인 순매수에 반도...", "“오세훈과 관련 없다”는데도…2심 무죄에 상한가, 이유 보니 ‘갸우..."], "035720": ["연내 500만씩 확보하라…'모두의AI' 3사, 정부지원금 놓고 경쟁", "모두의AI가 예약·결제 실수하면 누가 책임지나…약관 제각각", "AI가 교통사고 감지해 3km 후방까지 내비로 경고"], "001450": ["\"이게 밸류업인가\"…보험사 배당 확대에 채권시장도 긴장", "\"배당 못한 53조 풀린다\"…현대해상 15% 뛰자 개미 '방긋' [종목+]", "KISA-현대해상보험, 부산권 중기 사이버보안 가입 지원"], "377300": ["카카오AI 재상장 심사 장기화…인적분할 기일 또 밀리나 [시그널]", "LGU+·카뱅 등 20개사, AI 에이전트 표준 '포피' 합류", "AI 에이전트에 결제 심는 카카오페이···영토 확장 나선다"], "298690": ["\"오늘부터 1일\"…항공기 230여대 '통합 대한항공' 첫발", "공룡 ‘통합 진에어’ 맞서 항공기 수 늘리기 경쟁", "진에어·에어부산·에어서울, 합동 방한용품 전달 봉사활동"], "035420": ["산은이 물꼬 튼 GPU 파이낸싱…국내서도 본격화 조짐", "패션 플랫폼, 외부 AI 쇼핑엔 문호 개방…대리 상담엔 빗장", "\"OO투자사 대표입니다\"…VC·AC 사칭에 가짜 결제 앱까지 '주의'"], "005930": ["AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]", "AI 비관론 걷히나…나스닥 4%·반도체 이틀새 15%↑[월스트리트in]", "美 상무, 의회 청문회 출석...엔비디아는 12% 급등-[굿모닝 글로벌 이..."], "000810": ["\"배당 못한 53조 풀린다\"…현대해상 15% 뛰자 개미 '방긋' [종목+]", "택시 불렀는데 기사님이 없다?…2년 뒤 달라질 출퇴근 풍경", "[단독] 현대해상·한화손보 '배당 족쇄' 풀린다"], "008930": ["한미그룹 양사 이사회 의장 동반 사임…내년 주총 촉각", "북경한미에 경영권 분쟁 불씨까지⋯최인영 한미약품 신임 대표 무거운...", "[Biz & Now] 한미약품 신임 대표이사에 최인영"], "005935": ["“기관 8300억 넘게 담았다”…코스피, 2.3% 상승한 5150선 마감", "'AI 반도체 호재' 삼전닉스 2~4% 강세…외국인 열흘째 순매도[시황종합...", "‘외인 10일 순매도’ 뚫고 코스피 5100선 회복…기관 ‘사자’ 주도..."], "062040": ["이민법인 대양, 암참과 미국 비자 세미나 개최… 인력 파견 전략 논의", "[서울데이터랩]코스피, 장 초반 4% 넘게 급락…외국인·기관 동반 매도...", "반토막 난 전력기기주…\"수요위축 우려 과도\""], "033240": ["[속보]'살아난 삼전닉스' 코스피, 2% 오르며 5150선 회복…코스닥 1% 상...", "자화전자, 로봇 부품 기대에 상한가 [종목 NOW]", "정부가 띄운 증안펀드, 외국인 화답…\"반짝 상승\" vs \"랠리 2막\""], "181710": ["[NHN KCP 10년]㊤ 페이코 우군서 그룹 핵심 축…게임 넘은 결제", "신입사원에서 IT·게임 CEO 오른 80년대생…‘세대교체’ 확산될까", "[AI 고속도로] AI 데이터센터 투자 봇물…다음 승부처는 '토큰 생산'"], "079160": ["이재현 \"향후 3년이 CJ 운명 결정\"…AI·M&A 투자 확대", "CJ 이재현 \"운명 가를 3년\"...'K' 넘어 CJ웨이브 승부수", "이재현 CJ그룹 회장 “운명을 결정할 3년”…AI·M&A 투자 확대"], "000150": ["'두산 5세'들도 상무 승진…늘어나는 '90년대생 오너家' [CEO 업&다운]", "[특징주] 실적 개선·주주환원 기대감에 지주사 강세 마감(종합)", "하이닉스 순매도 1위…‘상위 1%’는 삼전·두산 담았다[주식초고수는..."], "207940": ["불황에도 기존 고객 사수… 삼성바이오, 누적 223억달러 수주", "\"달리는 말에 올라타면 다친다\"…증시 고수들이 찍은 종목", "[비즈&] CJ, 성장포럼 열고 향후 3년 사업전략 공개 外"], "009150": ["\"지나친 흥분은 금물\"…삼성전자·SK하이닉스, 연속 급등 어려운 이유", "전기전자·디스플레이 | 고의영 iM증권 [베스트 애널리스트 신규 1위]", "MLCC 극심한 공급난…日 무라타, 추가 투자 가능성도 거론"], "006400": ["애널리스트 세대교체 ‘빅웨이브’…30대 돌풍", "현대엔지니어링, ‘힐스테이트 울산역리버포레’ 오는 18일 견본주택...", "美는 중국차 퇴출, EU 자국산 우대…韓 셈법 복잡"], "272450": ["‘통합 진에어’ 출범 앞두고…LCC 업계 경쟁력 확보 ‘분주’", "에어부산·진에어·에어서울 임직원, ‘사랑의 연탄 나눔 봉사’", "진에어, 인천~기타큐슈 노선 취항 10주년…누적 탑승객 82만 명"]}, "market_news": [{"title": "마이크론 호실적 발표·스페이스X 자체 AI칩 개발...투자자가 알아야 할 5가지 [MUST KNOW5]", "summary": "투자자가 개장 전 알아야 할 5가지 뉴스 확인해보시죠. 마이크론, 1분기 실적·2분기 가이던스 예상 상회…360억달러 자사주 매입 확대 미국 메모리 반도체 기업 마이크론 테크놀로지가 시장 예상치를 웃도는 분기 실적을 ", "office": "이데일리", "dt": "20261218065111"}, {"title": "러트닉 \"앨리스 황 곧 기소…'상무부 책임' 베선트 주장 틀려\"", "summary": "하워드 러트닉 미국 상무장관은 17일(현지시간) 젠슨 황 엔비디아 최고경영자(CEO)의 불륜 스캔들 상대방인 앨리스 황이 곧 기소될 것이라고 밝혔다. 러트닉 장관은 이날 상원 은행위원회 공개 청문회에 출석해 황 CE ", "office": "한국경제", "dt": "20261218065019"}, {"title": "AI 투심 회복에 랠리…나스닥 4.1% ↑[뉴욕증시]", "summary": "17일(현지시간) 뉴욕증시의 3대 지수는 일제히 급등 마감했다. 미국과 중국의 반도체 분야 협력 합의에 이어 삼성전자의 미국 투자 확대 소식이 이어지면서 인공지능(AI) 관련주를 중심으로 투자심리가 살아난 영향이다. ", "office": "아시아경제", "dt": "20261218064655"}, {"title": "외국인 떠나고 개인도 지쳤다…증시 버팀목 사라진 코스피", "summary": "최근 국내 증시에서 외국인이 지속적으로 빠져나가며 자금 수급 공백이 커지고 있다. 그동안 외국인 매도세를 방어했던 개인은 적극적인 매수에 나서지 않고 있고, 기타법인도 자사주 매입 목표치를 완료했다. 증시를 받쳐줄 ", "office": "뉴스1", "dt": "20261218064424"}, {"title": "\"급등 테마 종목 쫓아다니다가는 뒤통수\"…증시 전문가의 연말 투자 경고", "summary": "미국과 국내 증시가 반등을 모색하는 가운데 내년 1분기까지 방어적인 투자 전략을 유지해야 한다는 전문가 분석이 나왔다. 연말 증시의 단기 상승에 급하게 투자하기보다 경기와 금리 여건을 살피며 신중하게 대응해야 한다는 ", "office": "파이낸셜뉴스", "dt": "20261218063313"}, {"title": "CES 활약 기대로 질주한 '로봇주'…과거 성적표 보니 [이수의 ETF줌인]", "summary": "올해 상반기 국내 ETF 시장은 순자산 500조원 시대를 열며 새 역사를 썼습니다. 지난 5월 말 상장한 삼성전자·SK하이닉스 레버리지 ETF는 한국을 넘어 글로벌 증시 이목을 끌었습니다. 과거 보조 투자 수단으로 ", "office": "한국경제", "dt": "20261218063118"}, {"title": "\"배당 못한 53조 풀린다\"…현대해상 15% 뛰자 개미 '방긋' [종목+]", "summary": "현대해상과 한화손해보험 등 보험주가 일제히 급등했다. 금융당국이 그간 보험사의 배당 여력을 제약해 온 해약환급금준비금 제도를 손질한다는 소식이 전해지면서다. 특히 수익을 내고도 배당하지 못했던 보험사들의 주주환원 재 ", "office": "한국경제", "dt": "20261218063116"}, {"title": "수억원 ‘예금’ 신고한 공직자…뜯어보니 삼전·닉스 담은 ETF", "summary": "시장 상황과 동떨어진 고위 공직자 재산공개 한성숙 국무총리는 후보자 시절이던 지난 6월 인사청문 재산부속서류를 제출하며 약 103억원의 예금을 신고했다. 이 가운데 가장 큰 비중을 차지한 것은 신영증권 계좌에 담긴 ", "office": "매일경제", "dt": "20261218061710"}, {"title": "[속보]나스닥, 반도체 앞세워 4% 급등…엔비디아 12%↑", "summary": "뉴욕증시 3대 지수가 17일(현지시간) 반도체를 비롯한 기술주 강세에 힘입어 이틀 연속 상승했다. 메이시스 산타클로스가 지난 11월 25일(현지시간) 미국 뉴욕증권거래소(NYSE)에서 메이시스 추수감사절 퍼레이드를 ", "office": "이데일리", "dt": "20261218060621"}, {"title": "고금리에 14조원까지 큰 PRS 시장… 금감원 ‘대출’ 분류에 증권사 비상", "summary": "회사채 순상환 속 기업들 PRS 활용 확대…계약잔액 14조원 넘어 금감원 “PRS 대출채권으로 인식해야”…증권사 건전성 관리 부담 커져 올해 금리가 높은 수준을 이어가면서 기업들의 자금조달 방식에도 변화가 나타났다. ", "office": "조선비즈", "dt": "20261218060145"}, {"title": "\"1억 굴리려다 1600만원 증발\"…석 달 새 비명 터졌다", "summary": "한국경제신문의 투자 전문 유료 플랫폼 '한경 프리미엄9'에 실린 기사입니다. 한경 프리미엄9(www.hankyung.com/premium9)을 구독하시면 더 많은 주식 투자 기사를 찾아볼 수 있습니다. 타깃데이트펀드 ", "office": "한국경제", "dt": "20261218060122"}, {"title": "'파는 외국인'보다 무서운 '살 사람 없는' 증시", "summary": "외국인 투자자들의 매도세가 이어지며 국내 증시가 부진한 가운데 증권가에서는 외국인의 매도보다도 이를 받아줄 매수 주체가 부족한 것이 문제라는 지적이 나온다. 18일 한국거래소에 따르면 전날 코스피는 전 거래일 대비 ", "office": "뉴시스", "dt": "20261218060000"}, {"title": "증시 한파에 IPO 줄철회", "summary": "국내 증시가 급락하자 IPO(기업공개) 시장에도 한파가 찾아왔다. 원하는 수준의 기업가치를 인정받기 어려워진 기업들이 잇달아 공모 철회에 나선 가운데 증시 부진이 장기화하면 재도전도 쉽지 않을 수 있다는 전망이 나온 ", "office": "시대신문", "dt": "20261218054200"}, {"title": "제로금리는 추억으로...빌딩 팔고 사모대출 찾는 일본 기업들", "summary": "이 기사는 2026년12월17일 17시30분에 마켓인 프리미엄 콘텐츠로 선공개 되었습니다. 일본의 30년 저금리 시대가 저물면서 일본 기업들이 '돈 구하기'에 나섰다. 시중 금리 상승으로 은행 대출이자가 불어나자 보 ", "office": "이데일리", "dt": "20261218053216"}, {"title": "ECB, 금리 2.75%로 인상…\"물가 목표, 2029년에야 도달\"", "summary": "유럽중앙은행(ECB)이 기준금리를 0.25%포인트 인상했다. 중동 전쟁에 따른 에너지 가격 급등으로 고물가가 지속되는 가운데 ECB 내부에서는 이르면 내년 3월 추가 금리 인상 가능성도 거론된다. ECB는 17일(현 ", "office": "아시아경제", "dt": "20261218053136"}]};
+const C = {"headline": "기관 사고 개인 팔았다 — 코스피 +2.26%", "summary": ["코스피는 5,153.66로 +2.26% 마감했습니다.", "투자자별로는 외국인 -4,259억, 기관 +8,578억, 개인 -4,618억입니다."], "investors": {"외국인": {"stance": "순매도", "one_line": "-4,259억 순매도", "why": "매수 상위 SK하이닉스, 삼성전기, 삼성전자우 / 매도 상위 삼성전자, SK, SK스퀘어."}, "기관": {"stance": "순매수", "one_line": "+8,578억 순매수", "why": "매수 상위 삼성전자, SK하이닉스, LG전자 / 매도 상위 삼성전자우, 삼성SDI, 한화에어로스페이스."}, "개인": {"stance": "순매도", "one_line": "-4,618억 순매도", "why": "매수 상위 삼성전자, 삼성SDI, NAVER / 매도 상위 SK하이닉스, 삼성전기, LG전자."}}, "stocks": [{"code": "000660", "name": "SK하이닉스", "who": "외국인 매수 +513억", "why": "AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]"}, {"code": "009150", "name": "삼성전기", "who": "외국인 매수 +476억", "why": "\"지나친 흥분은 금물\"…삼성전자·SK하이닉스, 연속 급등 어려운 이유"}, {"code": "005930", "name": "삼성전자", "who": "외국인 매도 -3,972억", "why": "AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]"}, {"code": "005930", "name": "삼성전자", "who": "기관 매수 +3,434억", "why": "AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]"}, {"code": "000660", "name": "SK하이닉스", "who": "기관 매수 +2,580억", "why": "AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]"}, {"code": "005935", "name": "삼성전자우", "who": "기관 매도 -385억", "why": "“기관 8300억 넘게 담았다”…코스피, 2.3% 상승한 5150선 마감"}, {"code": "005930", "name": "삼성전자", "who": "개인 매수 +612억", "why": "AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]"}, {"code": "006400", "name": "삼성SDI", "who": "개인 매수 +425억", "why": "애널리스트 세대교체 ‘빅웨이브’…30대 돌풍"}, {"code": "000660", "name": "SK하이닉스", "who": "개인 매도 -2,939억", "why": "AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]"}], "movers": [{"code": "033240", "why": "[속보]'살아난 삼전닉스' 코스피, 2% 오르며 5150선 회복…코스닥 1% 상..."}, {"code": "001450", "why": "\"이게 밸류업인가\"…보험사 배당 확대에 채권시장도 긴장"}, {"code": "000370", "why": "\"이게 밸류업인가\"…보험사 배당 확대에 채권시장도 긴장"}, {"code": "003780", "why": "[서울데이터랩]코스피, 개장 초 1.84% 상승한 5132.43…반도체 강세에..."}, {"code": "181710", "why": "[NHN KCP 10년]㊤ 페이코 우군서 그룹 핵심 축…게임 넘은 결제"}, {"code": "079160", "why": "이재현 \"향후 3년이 CJ 운명 결정\"…AI·M&A 투자 확대"}, {"code": "272450", "why": "‘통합 진에어’ 출범 앞두고…LCC 업계 경쟁력 확보 ‘분주’"}, {"code": "377300", "why": "카카오AI 재상장 심사 장기화…인적분할 기일 또 밀리나 [시그널]"}, {"code": "298690", "why": "\"오늘부터 1일\"…항공기 230여대 '통합 대한항공' 첫발"}, {"code": "000120", "why": "CJ, AI 전환·인수합병 확대… 이재현 “글로벌 라이프스타일 리더 될..."}], "watch": ["(AI 해설 비활성화: ANTHROPIC_API_KEY 설정 시 원인 분석이 추가됩니다)"], "_source": "rule"};
+const INV = ["외국인","기관","개인"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({"외국인":css("--s1"),"기관":css("--s2"),"개인":css("--s3")});
+const fmt = v => (v>0?"+":"")+Math.round(v).toLocaleString("ko-KR");
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dl = d => `${d.slice(0,4)}.${d.slice(4,6)}.${d.slice(6)}`;
+const S = Object.fromEntries(D.stocks.map(s=>[s.code,s]));
+
+document.getElementById("headline").textContent = C.headline;
+document.getElementById("dlabel").textContent = dl(D.date)+" 기준";
+const ix = D.index, cls = ix.pct>=0?"up":"down", arr = ix.pct>=0?"▲":"▼";
+document.getElementById("medal").innerHTML = `<div class="t">KOSPI</div><div class="v">${ix.close.toLocaleString("ko-KR",{minimumFractionDigits:2})}</div>
+<div class="c">${arr} ${Math.abs(ix.close-ix.prev).toFixed(2)} (${ix.pct>=0?"+":""}${ix.pct.toFixed(2)}%)</div><div class="d">${dl(D.date)} 종가</div>`;
+document.getElementById("tiles").innerHTML = INV.map((k,i)=>{const v=D.flow_today[k];return `<div class="tile ${v>=0?"buy":""}">
+<div class="who"><span class="dot" style="background:var(--s${i+1})"></span>${k}</div>
+<div><div class="val">${fmt(v)}억</div><div class="note">${v>=0?"순매수":"순매도"}</div></div></div>`}).join("");
+document.getElementById("summary").innerHTML = C.summary.map(s=>`<div class="ln"><span>${esc(s)}</span></div>`).join("")+
+ `<div class="ok">✓ ${C._source==="ai"?"Claude가 뉴스·웹검색을 근거로 해설을 작성했어요.":"기본 요약을 만들었어요. (AI 해설은 API 키 설정 후)"}<span class="cur"></span></div>`;
+(()=>{const cf=document.getElementById("confetti"),cs=["var(--red)","var(--gold)","#9a9a9a","#7d0d12"];let h="";
+ for(let i=0;i<16;i++){const x=(i*61)%100,y=(i*37)%85,r=(i*47)%180,c=cs[i%4],s=.6+(i%3)*.25;
+  h+=`<i style="left:${x}%;top:${y}%;transform:rotate(${r}deg) scale(${s});background:${c}"></i>`}cf.innerHTML=h})();
+document.getElementById("inv").innerHTML = INV.map((k,i)=>{const x=C.investors[k]||{};return `<div class="box">
+<b><span class="dot" style="background:var(--s${i+1})"></span>${k} · ${esc(x.stance)}</b><div class="one">${esc(x.one_line)}</div><div class="why">${esc(x.why)}</div></div>`}).join("");
+document.getElementById("stocks").innerHTML = (C.stocks||[]).map(s=>{const x=S[s.code];const p=x?`<span class="${x.pct>=0?"up":"down"}">${x.pct>=0?"▲":"▼"}${Math.abs(x.pct).toFixed(2)}%</span>`:"";
+return `<div class="s"><b>${esc(s.name)}</b> ${p}<div class="who">${esc(s.who)}</div><div class="why">${esc(s.why)}</div></div>`}).join("");
+(()=>{const mv=D.movers||{up:[],down:[]},W=Object.fromEntries((C.movers||[]).map(m=>[m.code,m.why]));
+ if(!mv.up.length&&!mv.down.length){document.getElementById("movers").style.display="none";return}
+ document.getElementById("mvDate").textContent=dl(D.date)+" 종가 기준";
+ const card=(m,i)=>{const up=m.pct>=0,fl=INV.filter(k=>k in m).map(k=>`${k[0]} ${Math.abs(m[k])<10?(m[k]>0?"+":"")+m[k].toFixed(1):fmt(m[k])}`).join(" / ");
+  return `<div class="m"><div class="rk">${i+1}</div><div class="mb"><div class="top"><b>${esc(m.name)}</b><span class="pct ${up?"up":"down"}">${up?"▲":"▼"}${Math.abs(m.pct).toFixed(2)}%</span></div>
+  <div class="meta">${m.close.toLocaleString("ko-KR")}원 · 거래대금 ${m.tv.toLocaleString("ko-KR")}억${fl?` · ${fl}억`:""}</div><div class="why">${esc(W[m.code]||"-")}</div></div></div>`};
+ document.getElementById("mvUp").innerHTML=mv.up.map(card).join("");document.getElementById("mvDown").innerHTML=mv.down.map(card).join("");})();
+document.getElementById("watch").innerHTML = (C.watch||[]).map(s=>`<li>${esc(s)}</li>`).join("");
+document.getElementById("foot").innerHTML = `<div class="star">★ 매일 아침 07:00 자동 갱신 · 데이터 수집부터 해설까지 Claude Code로 만들었습니다</div>데이터: 네이버페이 증권(KRX 집계) · 종목별 금액은 순매수 수량×종가 추정치 · 해설: ${C._source==="ai"?"Claude AI 자동 생성(웹검색 근거)":"규칙 기반 자동 생성"} · 생성 ${esc(D.generated_at)}<br>본 자료는 정보 제공 목적이며 투자 권유가 아닙니다.`;
+
+function layout(extra){return Object.assign({paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",
+ font:{family:"system-ui,'Malgun Gothic',sans-serif",color:css("--ink2"),size:12},margin:{l:56,r:16,t:8,b:32},
+ hoverlabel:{bgcolor:css("--surface"),bordercolor:css("--axis"),font:{color:css("--ink")}},showlegend:false},extra)}
+const ax = o => Object.assign({type:"category",gridcolor:css("--grid"),linecolor:css("--axis"),zerolinecolor:css("--axis"),tickfont:{color:css("--muted")},fixedrange:true},o);
+const cfg = {displayModeBar:false,responsive:true};
+
+function drawFlow(){
+ const md = d=>`${+d.slice(4,6)}/${+d.slice(6)}`; const xs = D.index.chart.map(r=>md(r.d));
+ Plotly.react("cIdx",[{x:xs,y:D.index.chart.map(r=>r.c),type:"scatter",mode:"lines",line:{color:css("--ink2"),width:2},
+  hovertemplate:"%{x}<br>코스피 %{y:,.2f}<extra></extra>"}],layout({hovermode:"x unified",xaxis:ax({showgrid:false,tickangle:0,nticks:innerWidth<600?4:7}),yaxis:ax({type:"linear",tickformat:",.0f"})}),cfg);
+ const fx = D.flow_hist.map(r=>md(r.date)), col=COL();
+ const tr = INV.map(k=>{let c=0;const ys=D.flow_hist.map(r=>c+=r[k]);return {x:fx,y:ys,name:k,type:"scatter",mode:"lines",
+  line:{color:col[k],width:2},marker:{size:8,color:col[k],line:{color:css("--surface"),width:2}},
+  hovertemplate:`${k} 누적 %{y:,.0f}억<extra></extra>`}});
+ const ann = tr.map(t=>({xref:"paper",x:1,y:t.y.at(-1),text:`${t.name} ${fmt(t.y.at(-1))}`,showarrow:false,xanchor:"left",xshift:6,font:{color:css("--ink"),size:12}}));
+ const nw = innerWidth<600; ann.forEach(a=>a.font.size=nw?11:12);
+ Plotly.react("cCum",tr,layout({hovermode:"x unified",margin:{l:nw?74:72,r:nw?104:120,t:30,b:32},annotations:ann,showlegend:true,
+  legend:{orientation:"h",xref:"container",yref:"container",x:0,y:1,yanchor:"top",font:{color:css("--ink2")}},xaxis:ax({showgrid:false,tickangle:0,nticks:nw?4:7}),yaxis:ax({type:"linear",tickformat:",.0f",ticksuffix:"억"})}),cfg);
+}
+let cur = "외국인";
+function drawRank(){
+ const col = COL()[cur];
+ [["buy","cBuy","순매수 상위"],["sell","cSell","순매도 상위"]].forEach(([side,id,title])=>{
+  const items = D.ranks[cur][side].map(c=>S[c]).reverse();
+  Plotly.react(id,[{type:"bar",orientation:"h",y:items.map(s=>s.name),x:items.map(s=>Math.abs(s[cur])),marker:{color:col,line:{color:css("--surface"),width:2}},
+   text:items.map(s=>fmt(s[cur])),textposition:"outside",cliponaxis:false,textfont:{color:css("--ink2")},
+   customdata:items.map(s=>[s.pct,s["외국인"],s["기관"],s["개인"]]),
+   hovertemplate:"<b>%{y}</b> (%{customdata[0]:+.2f}%)<br>외국인 %{customdata[1]:+,.0f}억<br>기관 %{customdata[2]:+,.0f}억<br>개인 %{customdata[3]:+,.0f}억<extra></extra>"}],
+   layout({title:{text:`${cur} ${title}`,font:{size:14,color:css("--ink")},x:0,y:.98},margin:{l:110,r:56,t:32,b:28},
+   xaxis:ax({type:"linear",tickformat:",.0f",zeroline:true}),yaxis:ax({showgrid:false,tickfont:{color:css("--ink2")}}),bargap:.35}),cfg);
+ });
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===cur));
+}
+document.getElementById("tabs").innerHTML = INV.map(k=>`<button role="tab" data-k="${k}">${k}</button>`).join("");
+document.getElementById("tabs").onclick = e=>{if(e.target.dataset.k){cur=e.target.dataset.k;drawRank()}};
+
+let sortK="외국인", sortD=-1;
+function drawTable(){
+ const cols=[["name","종목"],["pct","등락률"],["외국인","외국인"],["기관","기관"],["개인","개인"],["외국인지분","외국인지분"]];
+ const rows=[...D.stocks].sort((a,b)=>{const x=a[sortK],y=b[sortK];return (typeof x==="string"?x.localeCompare(y):x-y)*sortD});
+ document.getElementById("tbl").innerHTML = "<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}">${l}${k===sortK?(sortD<0?" ▼":" ▲"):""}</th>`).join("")+"</tr></thead><tbody>"+
+  rows.map(s=>`<tr><td>${esc(s.name)}</td><td class="${s.pct>=0?"up":"down"}">${s.pct>=0?"+":""}${s.pct.toFixed(2)}%</td>${INV.map(k=>`<td>${fmt(s[k])}</td>`).join("")}<td>${esc(s["외국인지분"]||"")}</td></tr>`).join("")+"</tbody>";
+}
+document.getElementById("tbl").onclick = e=>{const k=e.target.dataset?.k;if(!k)return;sortD = k===sortK?-sortD:-1;sortK=k;drawTable()};
+function drawAll(){drawFlow();drawRank();drawTable()}
+drawAll();
+
+</script></body></html>
